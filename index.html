@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宁峰学途 - 中小学学科培训专家</title>
+<style>
+/* ========================================
+   CSS Reset & Variables
+   ======================================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --color-primary:#1a365d;
+  --color-primary-light:#2a4a7f;
+  --color-accent:#c9a84c;
+  --color-accent-light:#e0c878;
+  --color-bg:#ffffff;
+  --color-bg-alt:#f7f8fa;
+  --color-text:#2d3748;
+  --color-text-light:#718096;
+  --color-border:#e2e8f0;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.08);
+  --shadow-md:0 4px 16px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 32px rgba(0,0,0,.12);
+  --radius:8px;
+  --transition:.3s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--color-text);
+  background:var(--color-bg);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+
+/* ========================================
+   Navigation
+   ======================================== */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--color-border);
+  transition:box-shadow var(--transition);
+}
+.nav.scrolled{box-shadow:var(--shadow-sm)}
+.nav-inner{
+  max-width:1200px;margin:0 auto;padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:72px;
+}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  font-size:22px;font-weight:700;color:var(--color-primary);
+}
+.nav-logo .logo-icon{
+  width:40px;height:40px;flex-shrink:0;
+}
+.nav-links{display:flex;list-style:none;gap:36px}
+.nav-links a{
+  font-size:15px;font-weight:500;color:var(--color-text);
+  padding:8px 0;border-bottom:2px solid transparent;
+  transition:all var(--transition);
+}
+.nav-links a:hover,.nav-links a.active{
+  color:var(--color-primary);
+  border-bottom-color:var(--color-accent);
+}
+.nav-cta{
+  background:var(--color-accent);color:#fff;padding:10px 22px;
+  border-radius:var(--radius);font-size:14px;font-weight:600;
+  transition:background var(--transition);
+}
+.nav-cta:hover{background:#b8923a}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:4px}
+.nav-toggle span{
+  display:block;width:24px;height:2px;background:var(--color-primary);
+  margin:6px 0;transition:var(--transition);border-radius:1px;
+}
+
+/* ========================================
+   Page Sections (shared)
+   ======================================== */
+.page{display:none;padding-top:72px}
+.page.active{display:block}
+.page-banner{
+  background:linear-gradient(135deg,var(--color-primary),var(--color-primary-light));
+  padding:80px 24px 64px;text-align:center;color:#fff;
+}
+.page-banner h1{font-size:40px;font-weight:700;margin-bottom:12px}
+.page-banner p{font-size:17px;opacity:.85;max-width:600px;margin:0 auto}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section{padding:80px 0}
+.section-label{
+  display:inline-block;color:var(--color-accent);font-weight:600;font-size:13px;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;
+}
+.section-title{font-size:36px;font-weight:700;color:var(--color-primary);margin-bottom:16px}
+.section-desc{font-size:17px;color:var(--color-text-light);max-width:600px;margin-bottom:48px}
+
+/* ========================================
+   Home - Hero
+   ======================================== */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  background:linear-gradient(160deg,#f0f4f8 0%,#e8eef5 40%,#dbe4f0 100%);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;right:-120px;top:50%;transform:translateY(-50%);
+  width:500px;height:560px;
+  background:radial-gradient(ellipse at center,rgba(26,54,93,.04) 0%,transparent 70%);
+  border-radius:50%;
+}
+.hero-content{max-width:600px;position:relative;z-index:1}
+.hero h1{
+  font-size:clamp(36px,5vw,56px);font-weight:800;color:var(--color-primary);
+  line-height:1.2;margin-bottom:20px;
+}
+.hero h1 span{color:var(--color-accent)}
+.hero p{
+  font-size:18px;color:var(--color-text-light);margin-bottom:36px;
+  line-height:1.8;
+}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 32px;border-radius:var(--radius);font-size:16px;font-weight:600;
+  cursor:pointer;transition:all var(--transition);border:none;
+}
+.btn-primary{
+  background:var(--color-accent);color:#fff;
+  box-shadow:0 4px 14px rgba(201,168,76,.35);
+}
+.btn-primary:hover{background:#b8923a;transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,76,.45)}
+.btn-outline{
+  background:transparent;color:var(--color-primary);
+  border:2px solid var(--color-primary);
+}
+.btn-outline:hover{background:var(--color-primary);color:#fff}
+.hero-visual{
+  position:absolute;right:5%;top:50%;transform:translateY(-50%);
+  width:420px;z-index:0;
+}
+@media(max-width:960px){.hero-visual{display:none}}
+
+/* ========================================
+   Home - Stats
+   ======================================== */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:24px;max-width:1000px;margin:-40px auto 0;
+  position:relative;z-index:2;
+}
+.stat-card{
+  background:#fff;border-radius:var(--radius);padding:32px 24px;
+  text-align:center;box-shadow:var(--shadow-md);
+  transition:transform var(--transition);
+}
+.stat-card:hover{transform:translateY(-4px)}
+.stat-number{font-size:40px;font-weight:800;color:var(--color-primary)}
+.stat-number span{color:var(--color-accent)}
+.stat-label{font-size:14px;color:var(--color-text-light);margin-top:6px}
+@media(max-width:768px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.stats{grid-template-columns:1fr}}
+
+/* ========================================
+   Home - Features
+   ======================================== */
+.features-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+}
+.feature-card{
+  background:var(--color-bg-alt);border-radius:12px;padding:40px 32px;
+  border:1px solid transparent;transition:all var(--transition);
+}
+.feature-card:hover{
+  border-color:var(--color-border);box-shadow:var(--shadow-md);
+  transform:translateY(-3px);
+}
+.feature-icon{
+  width:56px;height:56px;border-radius:12px;
+  background:linear-gradient(135deg,var(--color-primary),var(--color-primary-light));
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;margin-bottom:20px;
+}
+.feature-card h3{font-size:19px;font-weight:700;color:var(--color-primary);margin-bottom:10px}
+.feature-card p{color:var(--color-text-light);font-size:15px;line-height:1.8}
+@media(max-width:768px){.features-grid{grid-template-columns:1fr}}
+
+/* ========================================
+   Home - Courses
+   ======================================== */
+.course-tabs{display:flex;gap:8px;margin-bottom:36px;flex-wrap:wrap}
+.tab-btn{
+  padding:10px 28px;border-radius:50px;border:1px solid var(--color-border);
+  background:#fff;color:var(--color-text);font-size:15px;font-weight:500;
+  cursor:pointer;transition:all var(--transition);
+}
+.tab-btn.active,.tab-btn:hover{
+  background:var(--color-primary);color:#fff;border-color:var(--color-primary);
+}
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.course-card{
+  background:#fff;border:1px solid var(--color-border);border-radius:12px;
+  overflow:hidden;transition:all var(--transition);
+}
+.course-card:hover{box-shadow:var(--shadow-md)}
+.course-header{
+  padding:28px;background:linear-gradient(135deg,var(--color-primary),var(--color-primary-light));
+  color:#fff;
+}
+.course-header h3{font-size:20px;margin-bottom:4px}
+.course-grade{font-size:13px;opacity:.8}
+.course-body{padding:28px}
+.course-body ul{list-style:none}
+.course-body li{
+  padding:8px 0;font-size:15px;color:var(--color-text);
+  border-bottom:1px solid var(--color-border);
+  display:flex;align-items:center;gap:8px;
+}
+.course-body li::before{content:'✓';color:var(--color-accent);font-weight:700}
+.course-body li:last-child{border-bottom:none}
+@media(max-width:768px){.courses-grid{grid-template-columns:1fr}}
+
+/* ========================================
+   Home - Testimonials
+   ======================================== */
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testimonial-card{
+  background:var(--color-bg-alt);border-radius:12px;padding:32px;
+  position:relative;
+}
+.testimonial-card::before{
+  content:'"';position:absolute;top:16px;left:20px;
+  font-size:64px;color:var(--color-accent);opacity:.25;font-family:Georgia,serif;
+  line-height:1;
+}
+.testimonial-text{font-size:15px;color:var(--color-text);line-height:1.8;margin-bottom:20px;position:relative}
+.testimonial-author{font-size:14px;font-weight:600;color:var(--color-primary)}
+.testimonial-role{font-size:12px;color:var(--color-text-light)}
+@media(max-width:768px){.testimonials-grid{grid-template-columns:1fr}}
+
+/* ========================================
+   Home - CTA
+   ======================================== */
+.cta-section{
+  background:linear-gradient(135deg,var(--color-primary),var(--color-primary-light));
+  color:#fff;text-align:center;padding:80px 24px;
+}
+.cta-section h2{font-size:34px;font-weight:700;margin-bottom:14px}
+.cta-section p{font-size:17px;opacity:.9;margin-bottom:32px}
+.cta-section .btn{font-size:17px;padding:16px 40px}
+
+/* ========================================
+   About Page
+   ======================================== */
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.value-card{text-align:center;padding:36px 20px}
+.value-icon{
+  width:64px;height:64px;border-radius:50%;
+  background:var(--color-bg-alt);margin:0 auto 20px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;
+}
+.value-card h3{font-size:17px;font-weight:700;color:var(--color-primary);margin-bottom:8px}
+.value-card p{font-size:14px;color:var(--color-text-light);line-height:1.7}
+@media(max-width:768px){.values-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.values-grid{grid-template-columns:1fr}}
+
+.timeline{position:relative;max-width:800px;margin:0 auto;padding:20px 0}
+.timeline::before{
+  content:'';position:absolute;left:50%;top:0;bottom:0;
+  width:2px;background:var(--color-border);transform:translateX(-50%);
+}
+.timeline-item{
+  display:flex;align-items:flex-start;margin-bottom:40px;
+  position:relative;
+}
+.timeline-item:nth-child(odd){flex-direction:row-reverse}
+.timeline-content{
+  width:45%;padding:24px;background:var(--color-bg-alt);
+  border-radius:var(--radius);position:relative;
+}
+.timeline-dot{
+  position:absolute;left:50%;top:20px;transform:translateX(-50%);
+  width:16px;height:16px;border-radius:50%;
+  background:var(--color-accent);border:3px solid #fff;
+  box-shadow:0 0 0 3px var(--color-accent);
+  z-index:1;
+}
+.timeline-year{font-size:16px;font-weight:700;color:var(--color-accent);margin-bottom:4px}
+.timeline-content h4{font-size:16px;color:var(--color-primary);margin-bottom:6px}
+.timeline-content p{font-size:14px;color:var(--color-text-light)}
+@media(max-width:768px){
+  .timeline::before{left:20px}
+  .timeline-item{flex-direction:column!important;padding-left:48px}
+  .timeline-content{width:100%}
+  .timeline-dot{left:20px}
+}
+
+.honors-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.honor-card{
+  text-align:center;padding:32px 16px;background:var(--color-bg-alt);
+  border-radius:var(--radius);transition:transform var(--transition);
+}
+.honor-card:hover{transform:translateY(-2px)}
+.honor-icon{font-size:40px;margin-bottom:14px}
+.honor-card h4{font-size:16px;font-weight:700;color:var(--color-primary);margin-bottom:6px}
+.honor-card p{font-size:13px;color:var(--color-text-light)}
+@media(max-width:768px){.honors-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.honors-grid{grid-template-columns:1fr}}
+
+/* ========================================
+   Services Page
+   ======================================== */
+.service-sections{margin-top:48px}
+.service-block{
+  display:flex;gap:48px;align-items:flex-start;
+  padding:48px 0;border-bottom:1px solid var(--color-border);
+}
+.service-block:last-child{border-bottom:none}
+.service-block-icon{
+  flex-shrink:0;width:80px;height:80px;border-radius:20px;
+  background:linear-gradient(135deg,var(--color-primary),var(--color-primary-light));
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;
+}
+.service-block-body{flex:1}
+.service-block-body h3{font-size:22px;font-weight:700;color:var(--color-primary);margin-bottom:8px}
+.service-block-body p{color:var(--color-text-light);margin-bottom:20px;font-size:15px}
+.subject-tags{display:flex;flex-wrap:wrap;gap:10px}
+.subject-tag{
+  background:var(--color-bg-alt);color:var(--color-text);
+  padding:8px 18px;border-radius:50px;font-size:14px;font-weight:500;
+  transition:all var(--transition);
+}
+.subject-tag:hover{background:var(--color-primary);color:#fff}
+@media(max-width:768px){
+  .service-block{flex-direction:column;gap:24px;padding:32px 0}
+}
+
+.service-features{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.service-feat{
+  padding:32px;background:var(--color-bg-alt);border-radius:var(--radius);
+  text-align:center;
+}
+.service-feat-icon{font-size:36px;margin-bottom:14px}
+.service-feat h4{font-size:17px;font-weight:700;color:var(--color-primary);margin-bottom:8px}
+.service-feat p{font-size:14px;color:var(--color-text-light);line-height:1.7}
+@media(max-width:768px){.service-features{grid-template-columns:1fr}}
+
+/* ========================================
+   Contact Page
+   ======================================== */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.contact-info h2{font-size:30px;font-weight:700;color:var(--color-primary);margin-bottom:16px}
+.contact-info p{color:var(--color-text-light);margin-bottom:32px;font-size:16px}
+.contact-item{
+  display:flex;align-items:flex-start;gap:16px;margin-bottom:24px;
+}
+.contact-item-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:var(--color-bg-alt);display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+}
+.contact-item-text h4{font-size:15px;font-weight:600;color:var(--color-primary)}
+.contact-item-text span{font-size:14px;color:var(--color-text-light)}
+.contact-form-wrapper{
+  background:var(--color-bg-alt);border-radius:16px;padding:40px;
+}
+.contact-form-wrapper h3{font-size:22px;font-weight:700;color:var(--color-primary);margin-bottom:24px}
+.form-group{margin-bottom:20px}
+.form-group label{
+  display:block;font-size:14px;font-weight:500;color:var(--color-text);
+  margin-bottom:6px;
+}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:12px 16px;border:1px solid var(--color-border);
+  border-radius:var(--radius);font-size:15px;font-family:inherit;
+  background:#fff;transition:border-color var(--transition);
+  outline:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:var(--color-accent);
+}
+.form-group .input-error,.form-group .input-error:focus{
+  border-color:#e53e3e;background:#fff5f5;
+}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-submit{
+  width:100%;padding:14px;background:var(--color-accent);color:#fff;
+  border:none;border-radius:var(--radius);font-size:16px;font-weight:600;
+  cursor:pointer;transition:background var(--transition);
+}
+.form-submit:hover{background:#b8923a}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr;gap:40px}}
+
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px}
+.process-step{text-align:center;position:relative}
+.process-num{
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,var(--color-primary),var(--color-primary-light));
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:700;margin:0 auto 16px;
+}
+.process-step h4{font-size:16px;font-weight:700;color:var(--color-primary);margin-bottom:6px}
+.process-step p{font-size:13px;color:var(--color-text-light)}
+@media(max-width:768px){.process-steps{grid-template-columns:repeat(2,1fr)}}
+
+/* ========================================
+   Footer
+   ======================================== */
+.footer{
+  background:var(--color-primary);color:#fff;padding:60px 24px 32px;
+}
+.footer-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;
+  margin-bottom:48px;
+}
+.footer-brand h3{font-size:22px;font-weight:700;margin-bottom:12px}
+.footer-brand p{font-size:14px;opacity:.7;line-height:1.8}
+.footer-col h4{font-size:15px;font-weight:600;margin-bottom:16px}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:10px}
+.footer-col a{font-size:14px;opacity:.7;transition:opacity var(--transition)}
+.footer-col a:hover{opacity:1}
+.footer-bottom{
+  max-width:1200px;margin:0 auto;padding-top:24px;
+  border-top:1px solid rgba(255,255,255,.1);
+  text-align:center;font-size:13px;opacity:.5;
+}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+
+/* ========================================
+   Animations
+   ======================================== */
+.fade-up{opacity:0;transform:translateY(30px);transition:all .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ========================================
+   Toast
+   ======================================== */
+.toast{
+  position:fixed;bottom:32px;left:50%;transform:translateX(-50%);
+  background:var(--color-primary);color:#fff;padding:14px 28px;
+  border-radius:var(--radius);font-size:15px;z-index:9999;
+  opacity:0;transition:opacity .4s;pointer-events:none;
+}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<!-- ========================================
+     Navigation
+     ======================================== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" data-page="home">
+      <svg class="logo-icon" viewBox="0 0 40 40" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="6" width="24" height="28" rx="3" fill="#1a365d"/>
+        <rect x="8" y="6" width="12" height="28" rx="3" fill="#2a4a7f"/>
+        <line x1="20" y1="10" x2="30" y2="10" stroke="#c9a84c" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="20" y1="14" x2="29" y2="14" stroke="#a8c8f0" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
+        <line x1="20" y1="18" x2="28" y2="18" stroke="#a8c8f0" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
+        <line x1="20" y1="22" x2="29" y2="22" stroke="#a8c8f0" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
+        <line x1="20" y1="26" x2="27" y2="26" stroke="#a8c8f0" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+      <span>宁峰学途</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" data-page="home" class="active">首页</a></li>
+      <li><a href="#" data-page="about">关于我们</a></li>
+      <li><a href="#" data-page="services">课程体系</a></li>
+      <li><a href="#" data-page="contact">联系我们</a></li>
+    </ul>
+    <a href="#" class="nav-cta" data-page="contact">预约试听</a>
+    <button class="nav-toggle" id="navToggle" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ========================================
+     Page: Home
+     ======================================== -->
+<main class="page active" id="page-home">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container" style="position:relative">
+      <div class="hero-content fade-up visible">
+        <h1>让每个孩子<br>找到<span>自己的赛道</span></h1>
+        <p>宁峰学途专注中小学学科培训，覆盖小学至高中全学段。<br>10年沉淀，因材施教，助力每一位学子突破成长天花板。</p>
+        <div class="hero-btns">
+          <a href="#" class="btn btn-primary" data-page="services">了解课程 →</a>
+          <a href="#" class="btn btn-outline" data-page="contact">预约试听</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hg1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#1a365d;stop-opacity:0.08"/>
+              <stop offset="100%" style="stop-color:#c9a84c;stop-opacity:0.12"/>
+            </linearGradient>
+          </defs>
+          <!-- Book -->
+          <rect x="120" y="100" width="160" height="200" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/>
+          <rect x="120" y="100" width="60" height="200" rx="6" fill="url(#hg1)"/>
+          <line x1="180" y1="110" x2="260" y2="110" stroke="#e2e8f0" stroke-width="1"/>
+          <line x1="180" y1="128" x2="250" y2="128" stroke="#e2e8f0" stroke-width="1"/>
+          <line x1="180" y1="146" x2="240" y2="146" stroke="#e2e8f0" stroke-width="1"/>
+          <line x1="180" y1="164" x2="255" y2="164" stroke="#e2e8f0" stroke-width="1"/>
+          <line x1="180" y1="182" x2="235" y2="182" stroke="#e2e8f0" stroke-width="1"/>
+          <line x1="180" y1="200" x2="260" y2="200" stroke="#e2e8f0" stroke-width="1"/>
+          <line x1="180" y1="218" x2="245" y2="218" stroke="#e2e8f0" stroke-width="1"/>
+          <line x1="180" y1="236" x2="250" y2="236" stroke="#e2e8f0" stroke-width="1"/>
+          <line x1="180" y1="254" x2="238" y2="254" stroke="#e2e8f0" stroke-width="1"/>
+          <line x1="180" y1="272" x2="260" y2="272" stroke="#e2e8f0" stroke-width="1"/>
+          <line x1="180" y1="290" x2="248" y2="290" stroke="#e2e8f0" stroke-width="1"/>
+          <!-- Graduation cap -->
+          <path d="M160,60 L200,40 L240,60 L200,68 Z" fill="#1a365d"/>
+          <rect x="195" y="68" width="10" height="16" fill="#1a365d"/>
+          <line x1="200" y1="84" x2="200" y2="100" stroke="#c9a84c" stroke-width="2"/>
+          <circle cx="200" cy="60" r="4" fill="#c9a84c"/>
+          <!-- Sparkles -->
+          <circle cx="290" cy="80" r="3" fill="#c9a84c" opacity="0.5"/>
+          <circle cx="310" cy="140" r="2" fill="#c9a84c" opacity="0.4"/>
+          <circle cx="280" cy="180" r="2.5" fill="#c9a84c" opacity="0.45"/>
+          <circle cx="300" cy="220" r="2" fill="#c9a84c" opacity="0.35"/>
+          <circle cx="100" cy="70" r="2" fill="#c9a84c" opacity="0.3"/>
+          <!-- Stars -->
+          <text x="260" y="115" font-size="14" fill="#c9a84c" opacity="0.6">✦</text>
+          <text x="285" y="155" font-size="10" fill="#c9a84c" opacity="0.5">✦</text>
+          <text x="270" y="235" font-size="12" fill="#c9a84c" opacity="0.45">✦</text>
+          <!-- Trophy -->
+          <path d="M60,270 L60,250 Q60,240 70,240 L130,240 Q140,240 140,250 L140,270 Z" fill="#c9a84c" opacity="0.3"/>
+          <rect x="80" y="270" width="40" height="10" rx="2" fill="#1a365d" opacity="0.2"/>
+          <rect x="75" y="280" width="50" height="8" rx="2" fill="#e2e8f0"/>
+          <text x="100" y="262" text-anchor="middle" font-size="16" fill="#1a365d" opacity="0.5">1st</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section style="background:var(--color-bg);padding-bottom:48px">
+    <div class="container">
+      <div class="stats">
+        <div class="stat-card fade-up">
+          <div class="stat-number">2000<span>+</span></div>
+          <div class="stat-label">累计服务学员</div>
+        </div>
+        <div class="stat-card fade-up">
+          <div class="stat-number">30<span>+</span></div>
+          <div class="stat-label">专业教师团队</div>
+        </div>
+        <div class="stat-card fade-up">
+          <div class="stat-number">10<span>年</span></div>
+          <div class="stat-label">办学经验沉淀</div>
+        </div>
+        <div class="stat-card fade-up">
+          <div class="stat-number">95<span>%</span></div>
+          <div class="stat-label">家长满意度</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" style="padding-top:48px">
+    <div class="container">
+      <div class="section-label">为什么选择我们</div>
+      <h2 class="section-title">用心做教育，用结果说话</h2>
+      <p class="section-desc">我们坚信好的教育不是流水线生产，而是为每个孩子找到最适合的成长路径。</p>
+      <div class="features-grid">
+        <div class="feature-card fade-up">
+          <div class="feature-icon">🎯</div>
+          <h3>分层精准教学</h3>
+          <p>入学诊断评估，根据学生基础、目标与学习风格制定个性化方案。培优补差各有侧重，拒绝一刀切。</p>
+        </div>
+        <div class="feature-card fade-up">
+          <div class="feature-icon">👨‍🏫</div>
+          <h3>资深教师团队</h3>
+          <p>教师均具备5年以上教学经验，深谙各学段考点与命题趋势。定期教研磨课，确保每堂课都是精品。</p>
+        </div>
+        <div class="feature-card fade-up">
+          <div class="feature-icon">📊</div>
+          <h3>全程学习跟踪</h3>
+          <p>建立学生成长档案，每周反馈学习情况。定期阶段测试，数据化呈现进步轨迹，让家长看得见的改变。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section class="section" style="background:var(--color-bg-alt)">
+    <div class="container">
+      <div class="section-label">课程体系</div>
+      <h2 class="section-title">全学段覆盖，精准辅导</h2>
+      <p class="section-desc">从小学启蒙到高考冲刺，每个阶段都有针对性的培养方案。</p>
+      <div class="course-tabs">
+        <button class="tab-btn active" data-tab="primary">小学</button>
+        <button class="tab-btn" data-tab="middle">初中</button>
+        <button class="tab-btn" data-tab="high">高中</button>
+      </div>
+      <div class="courses-grid" id="coursesGrid">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">家长口碑</div>
+      <h2 class="section-title">他们的改变，我们的动力</h2>
+      <p class="section-desc">来自真实学员家庭的声音。</p>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-up">
+          <p class="testimonial-text">孩子从害怕数学到主动做题，成绩从70多分提升到稳定95以上，宁峰的老师真的用心。</p>
+          <div class="testimonial-author">李女士</div>
+          <div class="testimonial-role">初一学员家长</div>
+        </div>
+        <div class="testimonial-card fade-up">
+          <p class="testimonial-text">高二开始在这边补习，数学从年段300名进步到前80。老师不仅教知识，更教方法和心态。</p>
+          <div class="testimonial-author">王先生</div>
+          <div class="testimonial-role">高二学员家长</div>
+        </div>
+        <div class="testimonial-card fade-up">
+          <p class="testimonial-text">希望杯拿了二等奖！很感谢宁峰的奥数老师，孩子现在对数学充满自信。</p>
+          <div class="testimonial-author">张女士</div>
+          <div class="testimonial-role">五年级学员家长</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>让孩子的进步，从现在开始</h2>
+    <p>预约免费试听课，感受宁峰学途的教学品质</p>
+    <a href="#" class="btn btn-primary btn-lg" data-page="contact">立即预约试听 →</a>
+  </section>
+</main>
+
+<!-- ========================================
+     Page: About
+     ======================================== -->
+<main class="page" id="page-about">
+  <div class="page-banner">
+    <h1>关于宁峰学途</h1>
+    <p>十年树木，百年树人。我们用心耕耘每一寸教育土壤。</p>
+  </div>
+
+  <!-- Intro -->
+  <section class="section">
+    <div class="container">
+      <div style="display:flex;gap:64px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:280px">
+          <div class="section-label">机构简介</div>
+          <h2 class="section-title" style="margin-bottom:20px">宁峰学途，始于热爱忠于责任</h2>
+          <p style="font-size:16px;color:var(--color-text-light);line-height:2;margin-bottom:16px">
+            宁峰学途创办于2015年，总部位于浙江杭州，是一家专注中小学学科辅导的教育机构。我们深耕 K12 领域，覆盖小学至高中全学段，在数学、物理、化学、英语等核心学科上积累了深厚的教研实力。
+          </p>
+          <p style="font-size:16px;color:var(--color-text-light);line-height:2">
+            秉持"因材施教、以学定教"的理念，我们拒绝流水线化的补课模式。通过入学诊断、分层教学、阶段测评、动态调整的闭环体系，为每位学生提供真正适合的学习方案。十年间，累计服务学员超过 2000 人，助力无数学子考入理想学校。
+          </p>
+        </div>
+        <div style="flex-shrink:0;width:320px;height:320px;background:linear-gradient(135deg,var(--color-bg-alt),#e8eef5);border-radius:20px;display:flex;align-items:center;justify-content:center;flex-direction:column">
+          <span style="font-size:64px;font-weight:800;color:var(--color-primary)">10</span>
+          <span style="font-size:18px;color:var(--color-text-light)">年专注中小学教育</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section" style="background:var(--color-bg-alt)">
+    <div class="container">
+      <div class="section-label" style="text-align:center">办学理念</div>
+      <h2 class="section-title" style="text-align:center;max-width:700px;margin-left:auto;margin-right:auto">我们相信每个孩子都有无限可能</h2>
+      <p class="section-desc" style="text-align:center;max-width:600px;margin-left:auto;margin-right:auto">四个核心价值观，贯穿我们的每一堂课、每一次沟通。</p>
+      <div class="values-grid">
+        <div class="value-card fade-up">
+          <div class="value-icon">🎯</div>
+          <h3>因材施教</h3>
+          <p>拒绝批量生产，每个孩子都该有专属的成长路径。</p>
+        </div>
+        <div class="value-card fade-up">
+          <div class="value-icon">📈</div>
+          <h3>结果导向</h3>
+          <p>用成绩说话，用进步证明。每个阶段目标清晰可衡量。</p>
+        </div>
+        <div class="value-card fade-up">
+          <div class="value-icon">💡</div>
+          <h3>激发内驱</h3>
+          <p>不止教知识，更培养学习兴趣和自主思考的习惯。</p>
+        </div>
+        <div class="value-card fade-up">
+          <div class="value-icon">🤝</div>
+          <h3>家校共育</h3>
+          <p>定期反馈，透明沟通，家长是我们最重要的教育合伙人。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label" style="text-align:center">发展历程</div>
+      <h2 class="section-title" style="text-align:center">十年，每一步都踏实</h2>
+      <p class="section-desc" style="text-align:center;max-width:500px;margin-left:auto;margin-right:auto">从一间教室到覆盖全学段，感谢每一位信任我们的家庭。</p>
+      <div class="timeline">
+        <div class="timeline-item fade-up">
+          <div class="timeline-content">
+            <div class="timeline-year">2015</div>
+            <h4>梦想起航</h4>
+            <p>在杭州创办第一个教学点，从一间教室、三位老师起步。</p>
+          </div>
+          <div class="timeline-dot"></div>
+          <div style="width:45%"></div>
+        </div>
+        <div class="timeline-item fade-up">
+          <div style="width:45%"></div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">2017</div>
+            <h4>课程体系成型</h4>
+            <p>完成小学至高中全学段课程研发，首套内部教材投入使用。</p>
+          </div>
+        </div>
+        <div class="timeline-item fade-up">
+          <div class="timeline-content">
+            <div class="timeline-year">2019</div>
+            <h4>学员突破千人</h4>
+            <p>累计服务学员突破1000人，口碑驱动下生源持续增长。</p>
+          </div>
+          <div class="timeline-dot"></div>
+          <div style="width:45%"></div>
+        </div>
+        <div class="timeline-item fade-up">
+          <div style="width:45%"></div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">2022</div>
+            <h4>数字化升级</h4>
+            <p>引入AI教务系统，建立学员成长数据平台，教学管理全面数字化。</p>
+          </div>
+        </div>
+        <div class="timeline-item fade-up">
+          <div class="timeline-content">
+            <div class="timeline-year">2025</div>
+            <h4>全新出发</h4>
+            <p>品牌升级为"宁峰学途"，以更高标准服务更多家庭。</p>
+          </div>
+          <div class="timeline-dot"></div>
+          <div style="width:45%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Honors -->
+  <section class="section" style="background:var(--color-bg-alt)">
+    <div class="container">
+      <div class="section-label" style="text-align:center">荣誉资质</div>
+      <h2 class="section-title" style="text-align:center">行业认可，家长信赖</h2>
+      <p class="section-desc" style="text-align:center;max-width:500px;margin-left:auto;margin-right:auto">每一份荣誉，都是对教学品质的肯定。</p>
+      <div class="honors-grid">
+        <div class="honor-card fade-up">
+          <div class="honor-icon">🏆</div>
+          <h4>优秀民办教育机构</h4>
+          <p>杭州市教育局评定</p>
+        </div>
+        <div class="honor-card fade-up">
+          <div class="honor-icon">⭐</div>
+          <h4>家长信赖品牌</h4>
+          <p>连续三年蝉联</p>
+        </div>
+        <div class="honor-card fade-up">
+          <div class="honor-icon">📚</div>
+          <h4>自主研发教材体系</h4>
+          <p>覆盖全学段全学科</p>
+        </div>
+        <div class="honor-card fade-up">
+          <div class="honor-icon">🎓</div>
+          <h4>95% 升学达标率</h4>
+          <p>历届学员真实数据</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ========================================
+     Page: Services
+     ======================================== -->
+<main class="page" id="page-services">
+  <div class="page-banner">
+    <h1>课程体系</h1>
+    <p>覆盖小学一年级至高三全学段，科学分层，精准辅导。</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="service-sections">
+        <!-- Primary -->
+        <div class="service-block">
+          <div class="service-block-icon">🎒</div>
+          <div class="service-block-body">
+            <h3>小学课程（1-6年级）</h3>
+            <p>以兴趣引导为核心，夯实基础、培养习惯。同步辅导 + 奥数拔高双线并行，为孩子初中学习打下坚实根基。</p>
+            <div class="subject-tags">
+              <span class="subject-tag">数学同步辅导</span>
+              <span class="subject-tag">奥数竞赛（希望杯）</span>
+              <span class="subject-tag">语文阅读写作</span>
+              <span class="subject-tag">英语启蒙进阶</span>
+              <span class="subject-tag">科学思维训练</span>
+            </div>
+          </div>
+        </div>
+        <!-- Middle -->
+        <div class="service-block">
+          <div class="service-block-icon">📐</div>
+          <div class="service-block-body">
+            <h3>初中课程（7-9年级）</h3>
+            <p>紧扣中考考纲，系统梳理知识体系。针对性突破薄弱环节，同步培优与中考冲刺双轨并行，确保校内成绩稳步提升。</p>
+            <div class="subject-tags">
+              <span class="subject-tag">数学（代数/几何）</span>
+              <span class="subject-tag">物理力学电学</span>
+              <span class="subject-tag">化学基础</span>
+              <span class="subject-tag">英语语法阅读</span>
+              <span class="subject-tag">中考冲刺特训</span>
+              <span class="subject-tag">压轴题专项突破</span>
+            </div>
+          </div>
+        </div>
+        <!-- High -->
+        <div class="service-block">
+          <div class="service-block-icon">🎓</div>
+          <div class="service-block-body">
+            <h3>高中课程（10-12年级）</h3>
+            <p>精准对标新高考，分专题深度教学。从基础巩固到压轴突破，系统化的提分方案，助力冲击理想大学。</p>
+            <div class="subject-tags">
+              <span class="subject-tag">数学（导数/概率/数列）</span>
+              <span class="subject-tag">物理（力学/电磁学）</span>
+              <span class="subject-tag">化学（有机/结构）</span>
+              <span class="subject-tag">英语完形与写作</span>
+              <span class="subject-tag">高考真题精炼</span>
+              <span class="subject-tag">选考科目辅导</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Features -->
+  <section style="background:var(--color-bg-alt);padding:80px 0">
+    <div class="container">
+      <div class="section-label" style="text-align:center">教学特色</div>
+      <h2 class="section-title" style="text-align:center;max-width:600px;margin-left:auto;margin-right:auto">不止是补课，更是一套完整的提分系统</h2>
+      <div class="service-features">
+        <div class="service-feat fade-up">
+          <div class="service-feat-icon">📋</div>
+          <h4>入学诊断评估</h4>
+          <p>入学前进行全面学业诊断，精准定位知识薄弱点，制定个性化学习方案。</p>
+        </div>
+        <div class="service-feat fade-up">
+          <div class="service-feat-icon">📖</div>
+          <h4>自研教材体系</h4>
+          <p>结合多年一线教学经验，独立研发配套教材与练习册，紧贴最新考纲。</p>
+        </div>
+        <div class="service-feat fade-up">
+          <div class="service-feat-icon">📅</div>
+          <h4>阶段测试反馈</h4>
+          <p>每月阶段测试 + 详细分析报告，数据化呈现学习进展，动态调整教学策略。</p>
+        </div>
+        <div class="service-feat fade-up">
+          <div class="service-feat-icon">💬</div>
+          <h4>课后答疑辅导</h4>
+          <p>专属学习群随时答疑，作业批改 + 错题精讲，确保疑问不过夜。</p>
+        </div>
+        <div class="service-feat fade-up">
+          <div class="service-feat-icon">🎯</div>
+          <h4>考前冲刺集训</h4>
+          <p>期中期末、中高考前开设专题集训班，集中突破高频考点与易错题型。</p>
+        </div>
+        <div class="service-feat fade-up">
+          <div class="service-feat-icon">👨‍👩‍👧</div>
+          <h4>家校协同管理</h4>
+          <p>每周学习反馈 + 定期家长会，让家长实时了解孩子学习状态与进步。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ========================================
+     Page: Contact
+     ======================================== -->
+<main class="page" id="page-contact">
+  <div class="page-banner">
+    <h1>联系我们</h1>
+    <p>欢迎预约试听，我们将在24小时内与您联系。</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>期待与您见面</h2>
+          <p>无论您是想了解课程详情、预约试听，还是有任何教育方面的疑问，都欢迎联系我们。专业的课程顾问将为您提供一对一的咨询服务。</p>
+          <div class="contact-item">
+            <div class="contact-item-icon">🕐</div>
+            <div class="contact-item-text">
+              <h4>工作时间</h4>
+              <span>周一至周五 13:00 - 21:00<br>周六至周日 08:00 - 18:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-wrapper">
+          <h3>预约试听</h3>
+          <form id="contactForm" action="https://formspree.io/f/xjgqeyoe" method="POST">
+            <input type="hidden" name="_subject" value="宁峰学途 - 新预约试听申请">
+            <input type="text" name="_gotcha" style="display:none">
+            <div class="form-group">
+              <label>学员姓名</label>
+              <input type="text" name="学生姓名" placeholder="请输入学员姓名" required>
+            </div>
+            <div class="form-group">
+              <label>就读年级</label>
+              <select name="就读年级" required>
+                <option value="">请选择年级</option>
+                <option>小学一年级</option><option>小学二年级</option><option>小学三年级</option>
+                <option>小学四年级</option><option>小学五年级</option><option>小学六年级</option>
+                <option>初中一年级</option><option>初中二年级</option><option>初中三年级</option>
+                <option>高中一年级</option><option>高中二年级</option><option>高中三年级</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>意向科目</label>
+              <select name="意向科目" required>
+                <option value="">请选择科目</option>
+                <option>数学</option><option>语文</option><option>英语</option>
+                <option>物理</option><option>化学</option><option>奥数</option>
+                <option>其他</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>家长手机号</label>
+              <input type="tel" name="家长手机号" placeholder="请输入手机号码" required>
+            </div>
+            <div class="form-group">
+              <label>备注留言</label>
+              <textarea name="备注留言" placeholder="如有特殊需求或疑问，请在此留言（选填）"></textarea>
+            </div>
+            <button type="submit" class="form-submit">提交预约 →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section style="background:var(--color-bg-alt);padding:80px 0">
+    <div class="container">
+      <div class="section-label" style="text-align:center">报名流程</div>
+      <h2 class="section-title" style="text-align:center;max-width:500px;margin-left:auto;margin-right:auto">四步开启成长之旅</h2>
+      <div class="process-steps">
+        <div class="process-step fade-up">
+          <div class="process-num">1</div>
+          <h4>在线预约</h4>
+          <p>填写试听预约信息</p>
+        </div>
+        <div class="process-step fade-up">
+          <div class="process-num">2</div>
+          <h4>顾问沟通</h4>
+          <p>专业顾问了解学生情况</p>
+        </div>
+        <div class="process-step fade-up">
+          <div class="process-num">3</div>
+          <h4>免费试听</h4>
+          <p>体验真实课堂与师资</p>
+        </div>
+        <div class="process-step fade-up">
+          <div class="process-num">4</div>
+          <h4>制定方案</h4>
+          <p>定制专属学习计划</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ========================================
+     Footer
+     ======================================== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>宁峰学途</h3>
+      <p>专注中小学学科培训，覆盖小学至高中全学段。用专业与热爱，陪伴每一位学子成长。</p>
+    </div>
+    <div class="footer-col">
+      <h4>快速导航</h4>
+      <ul>
+        <li><a href="#" data-page="home">首页</a></li>
+        <li><a href="#" data-page="about">关于我们</a></li>
+        <li><a href="#" data-page="services">课程体系</a></li>
+        <li><a href="#" data-page="contact">联系我们</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>课程服务</h4>
+      <ul>
+        <li><a href="#" data-page="services">小学辅导</a></li>
+        <li><a href="#" data-page="services">初中辅导</a></li>
+        <li><a href="#" data-page="services">高中辅导</a></li>
+        <li><a href="#" data-page="services">奥数竞赛</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 宁峰学途 All Rights Reserved. | 浙ICP备xxxxxxxx号
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ========================================
+// Navigation & Page Routing
+// ========================================
+const nav = document.getElementById('nav');
+const navLinks = document.querySelectorAll('[data-page]');
+const pages = document.querySelectorAll('.page');
+const toast = document.getElementById('toast');
+let currentPage = 'home';
+
+// Scroll effect
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 10);
+});
+
+// Page navigation
+navLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const page = link.dataset.page;
+    if (page) navigateTo(page);
+  });
+});
+
+function navigateTo(page) {
+  if (page === currentPage) return;
+  currentPage = page;
+
+  // Update pages
+  pages.forEach(p => p.classList.remove('active'));
+  const targetPage = document.getElementById(`page-${page}`);
+  if (targetPage) targetPage.classList.add('active');
+
+  // Update nav
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === page);
+  });
+
+  // Scroll top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Trigger animations
+  setTimeout(() => {
+    document.querySelectorAll(`#page-${page} .fade-up`).forEach(el => {
+      el.classList.add('visible');
+    });
+  }, 100);
+}
+
+// ========================================
+// Mobile nav toggle
+// ========================================
+const navToggle = document.getElementById('navToggle');
+const navLinksList = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  navLinksList.style.display = navLinksList.style.display === 'flex' ? 'none' : 'flex';
+});
+
+// Close mobile nav on link click
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    if (window.innerWidth <= 768) navLinksList.style.display = 'none';
+  });
+});
+
+// ========================================
+// Scroll Animations
+// ========================================
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+// Observe initial home page elements
+setTimeout(() => {
+  document.querySelectorAll('#page-home .fade-up:not(.visible)').forEach(el => {
+    observer.observe(el);
+  });
+}, 200);
+
+// Observe elements when navigating
+const pageObserver = new MutationObserver(() => {
+  pages.forEach(page => {
+    if (page.classList.contains('active')) {
+      page.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    }
+  });
+});
+document.querySelectorAll('.page').forEach(p => {
+  pageObserver.observe(p, { attributes: true, attributeFilter: ['class'] });
+});
+
+// ========================================
+// Course Tabs
+// ========================================
+const courseData = {
+  primary: [
+    { grade:'1-6年级', name:'数学同步辅导', items:['基础巩固与思维拓展','校内同步 + 拔高训练','趣味数学与逻辑思维','期中期末考前冲刺'] },
+    { grade:'1-6年级', name:'奥数竞赛班', items:['希望杯专项训练','竞赛思维系统培养','历年真题精讲与模拟','小班教学，关注每个孩子'] },
+    { grade:'1-6年级', name:'语文阅读写作', items:['阅读理解技巧训练','写作思维与表达提升','古诗文积累与鉴赏','语言综合素养培养'] },
+  ],
+  middle: [
+    { grade:'7-9年级', name:'数学培优班', items:['代数与几何系统梳理','压轴题专项突破','中考考点全覆盖','错题精讲 + 独家题库'] },
+    { grade:'7-9年级', name:'科学综合班', items:['物理力学与电学','化学基础与实验','科学探究能力培养','中考科学冲刺'] },
+    { grade:'7-9年级', name:'英语提升班', items:['语法系统化梳理','完形与阅读专项','书面表达高分技巧','中考真题实战演练'] },
+  ],
+  high: [
+    { grade:'10-12年级', name:'数学专题突破', items:['函数导数深度解析','概率统计专项','数列与不等式','新高考题型适应性训练'] },
+    { grade:'10-12年级', name:'理科综合', items:['物理力学电磁学专题','化学有机与结构','选考科目精准辅导','理综答题策略与时间管理'] },
+    { grade:'10-12年级', name:'高考冲刺班', items:['全真模拟 + 精准诊断','高频考点系统梳理','考前心理调适','个性化提分方案定制'] },
+  ],
+};
+
+let currentTab = 'primary';
+const coursesGrid = document.getElementById('coursesGrid');
+
+function renderCourses(tab) {
+  const courses = courseData[tab];
+  coursesGrid.innerHTML = courses.map(c => `
+    <div class="course-card fade-up">
+      <div class="course-header">
+        <h3>${c.name}</h3>
+        <div class="course-grade">${c.grade}</div>
+      </div>
+      <div class="course-body">
+        <ul>${c.items.map(i => `<li>${i}</li>`).join('')}</ul>
+      </div>
+    </div>
+  `).join('');
+  // Animate new cards
+  setTimeout(() => {
+    coursesGrid.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
+  }, 50);
+}
+
+renderCourses('primary');
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    if (tab === currentTab) return;
+    currentTab = tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCourses(tab);
+  });
+});
+
+// ========================================
+// Contact Form
+// ========================================
+const contactForm = document.getElementById('contactForm');
+const submitBtn = contactForm.querySelector('.form-submit');
+
+// 手机号格式校验
+const phoneInput = contactForm.querySelector('input[name="家长手机号"]');
+
+function validatePhone(value) {
+  return /^1[3-9]\d{9}$/.test(value.trim());
+}
+
+phoneInput.addEventListener('input', () => {
+  phoneInput.classList.toggle('input-error', phoneInput.value && !validatePhone(phoneInput.value));
+});
+
+contactForm.addEventListener('submit', async e => {
+  e.preventDefault();
+
+  // 校验手机号
+  const phone = phoneInput.value.trim();
+  if (!validatePhone(phone)) {
+    phoneInput.classList.add('input-error');
+    phoneInput.focus();
+    showToast('请输入正确的11位手机号码');
+    return;
+  }
+  phoneInput.classList.remove('input-error');
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = '提交中...';
+
+  // Formspree 需要替换为你的 form ID；未配置时本地模拟提交
+  const action = contactForm.action;
+  const isConfigured = !action.includes('YOUR_FORM_ID');
+
+  try {
+    if (isConfigured) {
+      const formData = new FormData(contactForm);
+      const res = await fetch(action, { method: 'POST', body: formData, headers: { Accept: 'application/json' } });
+      if (res.ok) {
+        showToast('预约提交成功！我们将在24小时内与您联系。');
+        contactForm.reset();
+      } else {
+        throw new Error('提交失败');
+      }
+    } else {
+      // 模拟提交（替换 YOUR_FORM_ID 后自动走上方真实提交）
+      await new Promise(r => setTimeout(r, 800));
+      showToast('预约提交成功！我们将在24小时内与您联系。');
+      contactForm.reset();
+    }
+  } catch (err) {
+    showToast('提交失败，请稍后重试或直接电话联系我们。');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = '提交预约 →';
+  }
+});
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+// ========================================
+// Stats counter animation
+// ========================================
+function animateStats() {
+  document.querySelectorAll('.stat-number').forEach(el => {
+    const text = el.textContent;
+    const match = text.match(/^(\d+)(.*)$/);
+    if (!match) return;
+    const target = parseInt(match[1]);
+    const suffix = match[2];
+    const duration = 1500;
+    const start = performance.now();
+    function update(ts) {
+      const progress = Math.min((ts - start) / duration, 1);
+      const current = Math.floor(progress * target);
+      el.innerHTML = current + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+      else el.innerHTML = text;
+    }
+    requestAnimationFrame(update);
+  });
+}
+animateStats();
+
+// ========================================
+// Handle window resize for mobile nav
+// ========================================
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 768) {
+    navLinksList.style.display = '';
+  }
+});
+
+// ========================================
+// Initial page elements visibility
+// ========================================
+document.querySelectorAll('#page-home .fade-up').forEach(el => {
+  el.classList.add('visible');
+});
+</script>
+
+</body>
+</html>
