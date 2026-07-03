@@ -10,18 +10,18 @@
    ======================================== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --color-primary:#1a365d;
-  --color-primary-light:#2a4a7f;
-  --color-accent:#c9a84c;
-  --color-accent-light:#e0c878;
+  --color-primary:#1a56db;
+  --color-primary-light:#3b82f6;
+  --color-accent:#2563eb;
+  --color-accent-light:#60a5fa;
   --color-bg:#ffffff;
-  --color-bg-alt:#f7f8fa;
+  --color-bg-alt:#f0f6ff;
   --color-text:#2d3748;
   --color-text-light:#718096;
-  --color-border:#e2e8f0;
+  --color-border:#dbe4f0;
   --shadow-sm:0 1px 3px rgba(0,0,0,.08);
-  --shadow-md:0 4px 16px rgba(0,0,0,.1);
-  --shadow-lg:0 12px 32px rgba(0,0,0,.12);
+  --shadow-md:0 4px 16px rgba(26,86,219,.12);
+  --shadow-lg:0 12px 32px rgba(26,86,219,.15);
   --radius:8px;
   --transition:.3s cubic-bezier(.4,0,.2,1);
 }
@@ -62,6 +62,7 @@ a{text-decoration:none;color:inherit}
   font-size:15px;font-weight:500;color:var(--color-text);
   padding:8px 0;border-bottom:2px solid transparent;
   transition:all var(--transition);
+  cursor:pointer;
 }
 .nav-links a:hover,.nav-links a.active{
   color:var(--color-primary);
@@ -70,20 +71,53 @@ a{text-decoration:none;color:inherit}
 .nav-cta{
   background:var(--color-accent);color:#fff;padding:10px 22px;
   border-radius:var(--radius);font-size:14px;font-weight:600;
-  transition:background var(--transition);
+  transition:background var(--transition);cursor:pointer;
 }
-.nav-cta:hover{background:#b8923a}
+.nav-cta:hover{background:#1d4ed8}
 .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:4px}
 .nav-toggle span{
   display:block;width:24px;height:2px;background:var(--color-primary);
   margin:6px 0;transition:var(--transition);border-radius:1px;
 }
 
+/* Mobile Navigation */
+@media(max-width:768px){
+  .nav-links{
+    display:none;flex-direction:column;
+    position:absolute;top:72px;left:0;right:0;
+    background:#fff;padding:16px 24px;gap:0;
+    box-shadow:var(--shadow-md);border-bottom:1px solid var(--color-border);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{
+    padding:14px 0;border-bottom:1px solid var(--color-border);
+    font-size:16px;
+  }
+  .nav-links a:last-child{border-bottom:none}
+  .nav-cta{display:none}
+  .nav-toggle{display:block}
+  .hero{padding:40px 0;min-height:auto}
+  .hero-content{padding-top:40px}
+  .page-banner{padding:60px 20px 40px}
+  .page-banner h1{font-size:28px}
+  .section{padding:48px 0}
+  .section-title{font-size:26px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .footer-grid{grid-template-columns:1fr}
+  .hero h1{font-size:28px}
+  .hero p{font-size:15px}
+  .hero-btns{flex-direction:column}
+  .btn{width:100%;justify-content:center}
+  .page-banner h1{font-size:24px}
+  .contact-form-wrapper{padding:24px}
+}
+
 /* ========================================
    Page Sections (shared)
    ======================================== */
-.page{display:none;padding-top:72px}
-.page.active{display:block}
+.page{display:block;padding-top:72px}
 .page-banner{
   background:linear-gradient(135deg,var(--color-primary),var(--color-primary-light));
   padding:80px 24px 64px;text-align:center;color:#fff;
@@ -104,13 +138,13 @@ a{text-decoration:none;color:inherit}
    ======================================== */
 .hero{
   min-height:100vh;display:flex;align-items:center;
-  background:linear-gradient(160deg,#f0f4f8 0%,#e8eef5 40%,#dbe4f0 100%);
+  background:linear-gradient(160deg,#ffffff 0%,#f5f9ff 40%,#e8f0fe 100%);
   position:relative;overflow:hidden;
 }
 .hero::after{
   content:'';position:absolute;right:-120px;top:50%;transform:translateY(-50%);
   width:500px;height:560px;
-  background:radial-gradient(ellipse at center,rgba(26,54,93,.04) 0%,transparent 70%);
+  background:radial-gradient(ellipse at center,rgba(26,86,219,.05) 0%,transparent 70%);
   border-radius:50%;
 }
 .hero-content{max-width:600px;position:relative;z-index:1}
@@ -131,9 +165,9 @@ a{text-decoration:none;color:inherit}
 }
 .btn-primary{
   background:var(--color-accent);color:#fff;
-  box-shadow:0 4px 14px rgba(201,168,76,.35);
+  box-shadow:0 4px 14px rgba(37,99,235,.35);
 }
-.btn-primary:hover{background:#b8923a;transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,76,.45)}
+.btn-primary:hover{background:#1d4ed8;transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,99,235,.45)}
 .btn-outline{
   background:transparent;color:var(--color-primary);
   border:2px solid var(--color-primary);
@@ -394,7 +428,7 @@ a{text-decoration:none;color:inherit}
   border:none;border-radius:var(--radius);font-size:16px;font-weight:600;
   cursor:pointer;transition:background var(--transition);
 }
-.form-submit:hover{background:#b8923a}
+.form-submit:hover{background:#1d4ed8}
 @media(max-width:768px){.contact-grid{grid-template-columns:1fr;gap:40px}}
 
 .process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px}
@@ -427,6 +461,8 @@ a{text-decoration:none;color:inherit}
 .footer-col li{margin-bottom:10px}
 .footer-col a{font-size:14px;opacity:.7;transition:opacity var(--transition)}
 .footer-col a:hover{opacity:1}
+.address-list{list-style:none;padding:0;margin:0}
+.address-item{font-size:14px;opacity:.7;line-height:1.7;margin-bottom:10px;}
 .footer-bottom{
   max-width:1200px;margin:0 auto;padding-top:24px;
   border-top:1px solid rgba(255,255,255,.1);
@@ -460,25 +496,17 @@ a{text-decoration:none;color:inherit}
      ======================================== -->
 <nav class="nav" id="nav">
   <div class="nav-inner">
-    <a href="#" class="nav-logo" data-page="home">
-      <svg class="logo-icon" viewBox="0 0 40 40" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8" y="6" width="24" height="28" rx="3" fill="#1a365d"/>
-        <rect x="8" y="6" width="12" height="28" rx="3" fill="#2a4a7f"/>
-        <line x1="20" y1="10" x2="30" y2="10" stroke="#c9a84c" stroke-width="1.2" stroke-linecap="round"/>
-        <line x1="20" y1="14" x2="29" y2="14" stroke="#a8c8f0" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
-        <line x1="20" y1="18" x2="28" y2="18" stroke="#a8c8f0" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
-        <line x1="20" y1="22" x2="29" y2="22" stroke="#a8c8f0" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
-        <line x1="20" y1="26" x2="27" y2="26" stroke="#a8c8f0" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
-      </svg>
+    <a href="javascript:void(0)" class="nav-logo" onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})">
+      <img src="logo.jpg" class="logo-icon" alt="宁峰学途" style="width:40px;height:40px;object-fit:contain;border-radius:6px;flex-shrink:0;">
       <span>宁峰学途</span>
     </a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#" data-page="home" class="active">首页</a></li>
-      <li><a href="#" data-page="about">关于我们</a></li>
-      <li><a href="#" data-page="services">课程体系</a></li>
-      <li><a href="#" data-page="contact">联系我们</a></li>
+      <li><a href="#home" class="active">首页</a></li>
+      <li><a href="#about">关于我们</a></li>
+      <li><a href="#services">课程体系</a></li>
+      <li><a href="#contact">联系我们</a></li>
     </ul>
-    <a href="#" class="nav-cta" data-page="contact">预约试听</a>
+    <a href="#contact" class="nav-cta">预约试听</a>
     <button class="nav-toggle" id="navToggle" aria-label="菜单">
       <span></span><span></span><span></span>
     </button>
@@ -488,7 +516,7 @@ a{text-decoration:none;color:inherit}
 <!-- ========================================
      Page: Home
      ======================================== -->
-<main class="page active" id="page-home">
+<main class="page" id="home">
   <!-- Hero -->
   <section class="hero">
     <div class="container" style="position:relative">
@@ -496,8 +524,8 @@ a{text-decoration:none;color:inherit}
         <h1>让每个孩子<br>找到<span>自己的赛道</span></h1>
         <p>宁峰学途专注中小学学科培训，覆盖小学至高中全学段。<br>10年沉淀，因材施教，助力每一位学子突破成长天花板。</p>
         <div class="hero-btns">
-          <a href="#" class="btn btn-primary" data-page="services">了解课程 →</a>
-          <a href="#" class="btn btn-outline" data-page="contact">预约试听</a>
+          <a href="#services" class="btn btn-primary">了解课程 →</a>
+          <a href="#contact" class="btn btn-outline">预约试听</a>
         </div>
       </div>
       <div class="hero-visual">
@@ -505,7 +533,7 @@ a{text-decoration:none;color:inherit}
           <defs>
             <linearGradient id="hg1" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" style="stop-color:#1a365d;stop-opacity:0.08"/>
-              <stop offset="100%" style="stop-color:#c9a84c;stop-opacity:0.12"/>
+              <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:0.12"/>
             </linearGradient>
           </defs>
           <!-- Book -->
@@ -525,20 +553,20 @@ a{text-decoration:none;color:inherit}
           <!-- Graduation cap -->
           <path d="M160,60 L200,40 L240,60 L200,68 Z" fill="#1a365d"/>
           <rect x="195" y="68" width="10" height="16" fill="#1a365d"/>
-          <line x1="200" y1="84" x2="200" y2="100" stroke="#c9a84c" stroke-width="2"/>
-          <circle cx="200" cy="60" r="4" fill="#c9a84c"/>
+          <line x1="200" y1="84" x2="200" y2="100" stroke="#3b82f6" stroke-width="2"/>
+          <circle cx="200" cy="60" r="4" fill="#3b82f6"/>
           <!-- Sparkles -->
-          <circle cx="290" cy="80" r="3" fill="#c9a84c" opacity="0.5"/>
-          <circle cx="310" cy="140" r="2" fill="#c9a84c" opacity="0.4"/>
-          <circle cx="280" cy="180" r="2.5" fill="#c9a84c" opacity="0.45"/>
-          <circle cx="300" cy="220" r="2" fill="#c9a84c" opacity="0.35"/>
-          <circle cx="100" cy="70" r="2" fill="#c9a84c" opacity="0.3"/>
+          <circle cx="290" cy="80" r="3" fill="#3b82f6" opacity="0.5"/>
+          <circle cx="310" cy="140" r="2" fill="#3b82f6" opacity="0.4"/>
+          <circle cx="280" cy="180" r="2.5" fill="#3b82f6" opacity="0.45"/>
+          <circle cx="300" cy="220" r="2" fill="#3b82f6" opacity="0.35"/>
+          <circle cx="100" cy="70" r="2" fill="#3b82f6" opacity="0.3"/>
           <!-- Stars -->
-          <text x="260" y="115" font-size="14" fill="#c9a84c" opacity="0.6">✦</text>
-          <text x="285" y="155" font-size="10" fill="#c9a84c" opacity="0.5">✦</text>
-          <text x="270" y="235" font-size="12" fill="#c9a84c" opacity="0.45">✦</text>
+          <text x="260" y="115" font-size="14" fill="#3b82f6" opacity="0.6">✦</text>
+          <text x="285" y="155" font-size="10" fill="#3b82f6" opacity="0.5">✦</text>
+          <text x="270" y="235" font-size="12" fill="#3b82f6" opacity="0.45">✦</text>
           <!-- Trophy -->
-          <path d="M60,270 L60,250 Q60,240 70,240 L130,240 Q140,240 140,250 L140,270 Z" fill="#c9a84c" opacity="0.3"/>
+          <path d="M60,270 L60,250 Q60,240 70,240 L130,240 Q140,240 140,250 L140,270 Z" fill="#3b82f6" opacity="0.3"/>
           <rect x="80" y="270" width="40" height="10" rx="2" fill="#1a365d" opacity="0.2"/>
           <rect x="75" y="280" width="50" height="8" rx="2" fill="#e2e8f0"/>
           <text x="100" y="262" text-anchor="middle" font-size="16" fill="#1a365d" opacity="0.5">1st</text>
@@ -552,11 +580,11 @@ a{text-decoration:none;color:inherit}
     <div class="container">
       <div class="stats">
         <div class="stat-card fade-up">
-          <div class="stat-number">2000<span>+</span></div>
+          <div class="stat-number">20000<span>+</span></div>
           <div class="stat-label">累计服务学员</div>
         </div>
         <div class="stat-card fade-up">
-          <div class="stat-number">30<span>+</span></div>
+          <div class="stat-number">100<span>+</span></div>
           <div class="stat-label">专业教师团队</div>
         </div>
         <div class="stat-card fade-up">
@@ -644,14 +672,14 @@ a{text-decoration:none;color:inherit}
   <section class="cta-section">
     <h2>让孩子的进步，从现在开始</h2>
     <p>预约免费试听课，感受宁峰学途的教学品质</p>
-    <a href="#" class="btn btn-primary btn-lg" data-page="contact">立即预约试听 →</a>
+    <a href="#contact" class="btn btn-primary btn-lg">立即预约试听 →</a>
   </section>
 </main>
 
 <!-- ========================================
      Page: About
      ======================================== -->
-<main class="page" id="page-about">
+<main class="page" id="about">
   <div class="page-banner">
     <h1>关于宁峰学途</h1>
     <p>十年树木，百年树人。我们用心耕耘每一寸教育土壤。</p>
@@ -801,7 +829,7 @@ a{text-decoration:none;color:inherit}
 <!-- ========================================
      Page: Services
      ======================================== -->
-<main class="page" id="page-services">
+<main class="page" id="services">
   <div class="page-banner">
     <h1>课程体系</h1>
     <p>覆盖小学一年级至高三全学段，科学分层，精准辅导。</p>
@@ -905,7 +933,7 @@ a{text-decoration:none;color:inherit}
 <!-- ========================================
      Page: Contact
      ======================================== -->
-<main class="page" id="page-contact">
+<main class="page" id="contact">
   <div class="page-banner">
     <h1>联系我们</h1>
     <p>欢迎预约试听，我们将在24小时内与您联系。</p>
@@ -1011,19 +1039,18 @@ a{text-decoration:none;color:inherit}
     <div class="footer-col">
       <h4>快速导航</h4>
       <ul>
-        <li><a href="#" data-page="home">首页</a></li>
-        <li><a href="#" data-page="about">关于我们</a></li>
-        <li><a href="#" data-page="services">课程体系</a></li>
-        <li><a href="#" data-page="contact">联系我们</a></li>
+        <li><a href="#home">首页</a></li>
+        <li><a href="#about">关于我们</a></li>
+        <li><a href="#services">课程体系</a></li>
+        <li><a href="#contact">联系我们</a></li>
       </ul>
     </div>
     <div class="footer-col">
-      <h4>课程服务</h4>
-      <ul>
-        <li><a href="#" data-page="services">小学辅导</a></li>
-        <li><a href="#" data-page="services">初中辅导</a></li>
-        <li><a href="#" data-page="services">高中辅导</a></li>
-        <li><a href="#" data-page="services">奥数竞赛</a></li>
+      <h4>机构地址</h4>
+      <ul class="address-list">
+        <li class="address-item">杭州上城区普大福地店</li>
+        <li class="address-item">杭州上城区丁桥吾悦广场店</li>
+        <li class="address-item">杭州上城区杭罐店</li>
       </ul>
     </div>
   </div>
@@ -1037,66 +1064,67 @@ a{text-decoration:none;color:inherit}
 
 <script>
 // ========================================
-// Navigation & Page Routing
+// Smooth Scrolling & Scroll Spy
 // ========================================
 const nav = document.getElementById('nav');
-const navLinks = document.querySelectorAll('[data-page]');
-const pages = document.querySelectorAll('.page');
 const toast = document.getElementById('toast');
-let currentPage = 'home';
+const navLinksList = document.getElementById('navLinks');
+const sections = document.querySelectorAll('main.page');
+const navAnchors = document.querySelectorAll('.nav-links a');
 
-// Scroll effect
+// Scroll effect on nav
 window.addEventListener('scroll', () => {
   nav.classList.toggle('scrolled', window.scrollY > 10);
 });
 
-// Page navigation
-navLinks.forEach(link => {
-  link.addEventListener('click', e => {
+// Smooth scroll for all anchor links
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', function(e) {
     e.preventDefault();
-    const page = link.dataset.page;
-    if (page) navigateTo(page);
+    const id = this.getAttribute('href').substring(1);
+    const target = document.getElementById(id);
+    if (target) {
+      const navH = 72;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - navH;
+      window.scrollTo({ top, behavior: 'smooth' });
+      // Close mobile nav
+      navLinksList.classList.remove('open');
+    }
   });
 });
 
-function navigateTo(page) {
-  if (page === currentPage) return;
-  currentPage = page;
-
-  // Update pages
-  pages.forEach(p => p.classList.remove('active'));
-  const targetPage = document.getElementById(`page-${page}`);
-  if (targetPage) targetPage.classList.add('active');
-
-  // Update nav
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    a.classList.toggle('active', a.dataset.page === page);
+// Scroll spy: highlight current section
+function updateActiveNav() {
+  const scrollPos = window.scrollY + 140;
+  let current = '';
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop;
+    const sectionHeight = section.offsetHeight;
+    if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+      current = section.id;
+    }
   });
-
-  // Scroll top
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-
-  // Trigger animations
-  setTimeout(() => {
-    document.querySelectorAll(`#page-${page} .fade-up`).forEach(el => {
-      el.classList.add('visible');
-    });
-  }, 100);
+  navAnchors.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
 }
 
+window.addEventListener('scroll', updateActiveNav);
+updateActiveNav();
+
+// ========================================
 // ========================================
 // Mobile nav toggle
 // ========================================
 const navToggle = document.getElementById('navToggle');
-const navLinksList = document.getElementById('navLinks');
 navToggle.addEventListener('click', () => {
-  navLinksList.style.display = navLinksList.style.display === 'flex' ? 'none' : 'flex';
+  navLinksList.classList.toggle('open');
 });
 
 // Close mobile nav on link click
 document.querySelectorAll('.nav-links a').forEach(a => {
   a.addEventListener('click', () => {
-    if (window.innerWidth <= 768) navLinksList.style.display = 'none';
+    navLinksList.classList.remove('open');
   });
 });
 
@@ -1111,24 +1139,12 @@ const observer = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 
-// Observe initial home page elements
+// Observe all fade-up elements on all pages
 setTimeout(() => {
-  document.querySelectorAll('#page-home .fade-up:not(.visible)').forEach(el => {
+  document.querySelectorAll('.fade-up').forEach(el => {
     observer.observe(el);
   });
 }, 200);
-
-// Observe elements when navigating
-const pageObserver = new MutationObserver(() => {
-  pages.forEach(page => {
-    if (page.classList.contains('active')) {
-      page.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-    }
-  });
-});
-document.querySelectorAll('.page').forEach(p => {
-  pageObserver.observe(p, { attributes: true, attributeFilter: ['class'] });
-});
 
 // ========================================
 // Course Tabs
@@ -1282,14 +1298,14 @@ animateStats();
 // ========================================
 window.addEventListener('resize', () => {
   if (window.innerWidth > 768) {
-    navLinksList.style.display = '';
+    navLinksList.classList.remove('open');
   }
 });
 
 // ========================================
 // Initial page elements visibility
 // ========================================
-document.querySelectorAll('#page-home .fade-up').forEach(el => {
+document.querySelectorAll('#home .fade-up').forEach(el => {
   el.classList.add('visible');
 });
 </script>
